@@ -1,0 +1,6 @@
+Todo: 
+- Figure out data layout
+  - Figure out data sizes 
+    -> Implication is max size will be 4 bytes.
+    -> Pointers can only point to 4gb of memory in 32 bit mode.
+    -> 

@@ -1,0 +1,18 @@
+= Stack alignment for LLVM data-layout
+- "S:alignment_in_bits" option.
+- Stack alignment depends on the instruction sets offered by the CPU. 
+- Specifies default stack alignment (implying stack alignedment can be programmatically changed)
+- i386 has a 32 bit data bus, and a 32 bit address bus implying a maximum of 32 bits can be transfered at any time.
+- Modern CPU's ship with larger registers implying a larger or more complex data and adressing bus. 
+
+
+= Pointers for LLVM data-Layout
+- p\[\<flags\>\]\[\<as\>\]\:\<size\>\:\<abi\>\[\:\<pref\>\[\:\<idx\>\]\]
+- \<as\> specifies properties of a pointer in address space (wtf is address space?)
+  - Not required, defaults to 0 which represents the "default address space" (??)
+  - \<as\> must be in the range $ [1, 2^(24)) $
+- \<size\> specifies the size of bitwise representation
+- \<abi\> specifies alignment requirements (pointers are aware of alignment or are aligned?)
+- \<pref\> is prefered alignment parameters
+- \<idx\> is the size of index used for calculations
+- <\flags\> specify properties of pointers in address space. u marks pointers as having unstable representations while e marks pointers as having external state 
